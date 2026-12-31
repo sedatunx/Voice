@@ -42,7 +42,7 @@ class StartDestinationProvider(
 
     val showOnboarding = runBlocking { showOnboarding() }
     if (showOnboarding) {
-      return listOf(Destination.OnboardingWelcome)
+      return listOf(Destination.OnboardingExplanation, Destination.AddContent(voice.navigation.Origin.Onboarding))
     }
 
     val goToBook = intent.getBooleanExtra(MainActivity.Companion.NI_GO_TO_BOOK, false)

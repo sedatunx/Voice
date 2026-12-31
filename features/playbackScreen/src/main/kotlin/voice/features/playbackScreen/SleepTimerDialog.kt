@@ -193,16 +193,6 @@ internal fun SleepTimerDialog(
           }
         }
       }
-      Spacer(modifier = Modifier.height(12.dp))
-      FilledTonalButton(
-        modifier = Modifier.fillMaxWidth().height(56.dp),
-        onClick = onAcceptSleepAtEndOfChapter,
-        shapes = ButtonDefaults.shapes(),
-      ) {
-        Icon(painter = painterResource(UiR.drawable.ic_bedtime), contentDescription = null)
-        Spacer(modifier = Modifier.size(ButtonDefaults.IconSpacing))
-        Text(text = stringResource(id = StringsR.string.sleep_timer_end_of_chapter))
-      }
       Spacer(modifier = Modifier.height(16.dp))
       Text(
         modifier = Modifier.fillMaxWidth(),

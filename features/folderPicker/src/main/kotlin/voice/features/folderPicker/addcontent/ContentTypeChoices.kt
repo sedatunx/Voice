@@ -56,11 +56,6 @@ internal fun ColumnScope.ContentTypeChoices(
     },
     modifier = Modifier.testTag("choose_folder"),
   )
-  OnboardingButton(
-    text = stringResource(StringsR.string.folder_add_action_audiobookshelf),
-    onClick = onConnectAudiobookshelf,
-    primary = false,
-  )
   if (onFindFreeBooks != null) {
     OnboardingButton(
       text = stringResource(StringsR.string.free_books_find),

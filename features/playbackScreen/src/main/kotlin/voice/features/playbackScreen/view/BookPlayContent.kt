@@ -83,7 +83,7 @@ internal fun BookPlayContent(
         bookId = bookId,
         cover = viewState.cover,
         playing = viewState.playing,
-        swipeEnabled = viewState.showPreviousNextButtons,
+        swipeEnabled = false,
         onPlayPause = onPlayClick,
         onSwipeToNext = onSkipToNext,
         onSwipeToPrevious = onSkipToPrevious,
@@ -117,19 +117,6 @@ internal fun BookPlayContent(
       Control.Title -> if (!sideBySide) title()
       Control.BookProgress -> if (!sideBySide && showBookProgress) bookProgress()
       Control.Chapter ->
-        if (viewState.showPreviousNextButtons) {
-          MediaControlsDirection {
-            ChapterSwitcher(
-              chapterName = viewState.chapterName,
-              chapterNumber = viewState.chapterNumber,
-              chapterCount = viewState.chapterCount,
-              onSkipToPrevious = onSkipToPrevious,
-              onSkipToNext = onSkipToNext,
-              onChapterClick = onCurrentChapterClick,
-              modifier = Modifier.entrance(entrance, 2),
-            )
-          }
-        }
       Control.Seek ->
         MediaControlsDirection {
           SeekSection(
@@ -217,9 +204,6 @@ internal fun BookPlayContent(
           CloseButton(onClick = onCloseClick)
           Spacer(Modifier.weight(1F))
           // ux: the chapter switcher is the first to go when the window gets short
-          if (viewState.showPreviousNextButtons) {
-            ChaptersButton(onClick = onCurrentChapterClick)
-          }
           BookActionsButton(onClick = onBookActionsClick)
         }
         cover(
