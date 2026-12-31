@@ -116,7 +116,7 @@ internal fun BookPlayContent(
       // ux: side by side, these go under the cover, so phones in landscape fit the controls
       Control.Title -> if (!sideBySide) title()
       Control.BookProgress -> if (!sideBySide && showBookProgress) bookProgress()
-      Control.Chapter ->
+      Control.Chapter -> {}
       Control.Seek ->
         MediaControlsDirection {
           SeekSection(
