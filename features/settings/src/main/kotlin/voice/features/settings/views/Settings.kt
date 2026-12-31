@@ -155,14 +155,6 @@ private fun LazyListScope.sections(
       onUseGridChange = listener::setUseGrid,
     )
   }
-  section("support") { modifier ->
-    SupportCard(
-      modifier = modifier,
-      badge = viewState.supporterBadge,
-      supporterSince = viewState.supporterSince,
-      onClick = listener::openSupportVoice,
-    )
-  }
   section("appearance") { modifier ->
     AppearanceSection(
       modifier = modifier,
@@ -200,18 +192,6 @@ private fun LazyListScope.sections(
       onEndChange = listener::setAutoSleepTimerEnd,
     )
   }
-  section("help") { modifier ->
-    HelpSection(
-      modifier = modifier,
-      showAnalytics = viewState.showAnalyticSetting,
-      analyticsEnabled = viewState.analyticsEnabled,
-      onFaqClick = listener::openFaq,
-      onGetHelpClick = listener::getSupport,
-      onReportClick = listener::openBugReport,
-      onSuggestClick = listener::suggestIdea,
-      onAnalyticsToggle = listener::toggleAnalytics,
-    )
-  }
   section("about") { modifier ->
     AboutFooter(
       modifier = modifier,
@@ -219,14 +199,6 @@ private fun LazyListScope.sections(
       confetti = confetti,
       onClick = listener::onAppVersionClick,
     )
-  }
-  if (viewState.showDeveloperMenu) {
-    section("developerMenu") { modifier ->
-      DeveloperMenuItem(
-        modifier = modifier,
-        onClick = listener::openDeveloperMenu,
-      )
-    }
   }
 }
 

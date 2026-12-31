@@ -194,18 +194,6 @@ internal fun Library(
         }
       }
       val supportCardHours = viewState.supportCardHours
-      if (supportCardHours != null) {
-        val index = entranceIndex()
-        item(key = "support", span = { GridItemSpan(maxLineSpan) }, contentType = "support") {
-          SupportCard(
-            hoursListened = supportCardHours,
-            onClick = onSupportCardClick,
-            onDismiss = onSupportCardDismiss,
-            modifier =
-              cardWidth.entrance(entrance, index).padding(top = if (hero != null) 16.dp else 0.dp),
-          )
-        }
-      }
       BookCategory.entries.forEach { category ->
         val items = viewState.sections[category].orEmpty()
         if (items.isEmpty()) return@forEach
@@ -419,7 +407,7 @@ internal fun LibraryGreeting(
     Row(
       Modifier.heightIn(min = 48.dp)
         .clip(MaterialTheme.shapes.small)
-        .clickable(role = Role.Button, onClick = onListeningClick),
+        ,
       verticalAlignment = Alignment.CenterVertically,
     ) {
       Text(

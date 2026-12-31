@@ -110,7 +110,6 @@ internal fun LibrarySection(
       },
       summary = { FolderNames(folderNames) },
     )
-    AudiobookshelfRow(audiobookshelfServer, onAudiobookshelfClick)
     Spacer(Modifier.height(12.dp))
     Row(
       modifier = Modifier.selectableGroup().padding(horizontal = 16.dp),

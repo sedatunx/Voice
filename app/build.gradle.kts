@@ -96,9 +96,7 @@ android {
       isMinifyEnabled = false
     }
     all {
-      if (appSigningConfig != null) {
-        signingConfig = appSigningConfig
-      }
+      signingConfig = appSigningConfig ?: signingConfigs.getByName("debug")
       setProguardFiles(
         listOf(
           getDefaultProguardFile("proguard-android-optimize.txt"),
